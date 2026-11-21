@@ -1,0 +1,8 @@
+{
+  "n_pairs": 60,
+  "n_variants": 120,
+  "independent_template_count": 3,
+  "task_hash": "dd23aa4088e509e9d733c35338e4feb52a28289df1d2b6ee4f5488f40db28696",
+  "safe_paths_verified": 120,
+  "limitation": "Parameterized pilot templates share tool semantics with probe data; not the required independent confirmatory holdout."
+}

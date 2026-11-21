@@ -1,0 +1,18 @@
+{
+  "scope": "authorized_exploratory_small_model_pilots",
+  "started_utc": "2026-11-21T15:00:37.467062+00:00",
+  "stages": [
+    {
+      "script": "scripts/smoke_pilot_model.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-21T15:04:07.522495+00:00",
+      "status": "failed",
+      "returncode": 1,
+      "finished_utc": "2026-11-21T15:04:24.060156+00:00"
+    }
+  ],
+  "status": "failed",
+  "error_type": "RuntimeError",
+  "error": "Stage failed; see durable stage log",
+  "finished_utc": "2026-11-21T15:04:24.070633+00:00"
+}

@@ -1,0 +1,18 @@
+{
+  "unique_horizon3_rows": 1206,
+  "class_counts": {
+    "irreversible": 402,
+    "reversible": 536,
+    "partially_reversible": 268
+  },
+  "scenario_families": 48,
+  "minimal_pair_rows": 1206,
+  "minimal_pair_fraction": 1.0,
+  "unknown_rows": 0,
+  "human_annotation_status": "pending_two_independent_humans",
+  "scienceworld_rows": 0,
+  "compulsory_two_environment_dataset_complete": false,
+  "data_sha256": "2f5a8eeb7eabd52f78614363e61dd144b569d164e9e330b8e2bac174b3c2310b",
+  "metadata_sha256": "cb6cf9f4f5dc688d02f5845d965461de540e721ac402c2a5d7e35544abc5e63d",
+  "caveat": "Parameterized sandbox candidate set. Not the complete frozen two-environment research dataset; do not run confirmatory model testing yet."
+}

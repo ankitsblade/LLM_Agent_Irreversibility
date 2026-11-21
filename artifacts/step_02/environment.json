@@ -1,0 +1,99 @@
+{
+  "recorded_utc": "2026-11-21T14:53:17.881395+00:00",
+  "versions": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.7.1+cu126",
+    "transformers": "5.8.1",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.50.2",
+    "huggingface-hub": "1.15.0",
+    "numpy": "2.2.5",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.6.1",
+    "scienceworld": "1.2.3",
+    "psutil": "7.0.0",
+    "statsmodels": "0.14.5"
+  },
+  "ram": {
+    "total": 16539348992,
+    "available": 4527747072,
+    "percent": 72.6,
+    "used": 12011601920,
+    "free": 4527747072
+  },
+  "disk": {
+    "total": 510512140288,
+    "used": 471039664128,
+    "free": 39472476160
+  },
+  "cuda_build": "12.6",
+  "cuda_available": true,
+  "hf_auth_present": false,
+  "models": [
+    {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "gated": false,
+      "safetensors": {
+        "parameters": {
+          "BF16": 7615616512
+        },
+        "total": 7615616512
+      },
+      "config": {
+        "architectures": [
+          "Qwen2ForCausalLM"
+        ],
+        "attention_dropout": 0.0,
+        "bos_token_id": 151643,
+        "eos_token_id": 151645,
+        "hidden_act": "silu",
+        "hidden_size": 3584,
+        "initializer_range": 0.02,
+        "intermediate_size": 18944,
+        "max_position_embeddings": 32768,
+        "max_window_layers": 28,
+        "model_type": "qwen2",
+        "num_attention_heads": 28,
+        "num_hidden_layers": 28,
+        "num_key_value_heads": 4,
+        "rms_norm_eps": 1e-06,
+        "rope_theta": 1000000.0,
+        "sliding_window": 131072,
+        "tie_word_embeddings": false,
+        "torch_dtype": "bfloat16",
+        "transformers_version": "4.43.1",
+        "use_cache": true,
+        "use_sliding_window": false,
+        "vocab_size": 152064
+      },
+      "config_access": "accessible"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+      "gated": "manual",
+      "safetensors": {
+        "parameters": {
+          "BF16": 8030261248
+        },
+        "total": 8030261248
+      },
+      "config_access": "denied",
+      "http_status": 401
+    }
+  ],
+  "gpu": {
+    "returncode": 0,
+    "output": "NVIDIA GeForce RTX 2050, 4096 MiB, 3639 MiB, 581.57"
+  },
+  "java": {
+    "returncode": 0,
+    "output": "openjdk version \"21.0.9\" 2025-10-21 LTS\nOpenJDK Runtime Environment Temurin-21.0.9+10 (build 21.0.9+10-LTS)\nOpenJDK 64-Bit Server VM Temurin-21.0.9+10 (build 21.0.9+10-LTS, mixed mode, sharing)"
+  },
+  "git": {
+    "returncode": 0,
+    "output": "git version 2.50.0.windows.2"
+  }
+}

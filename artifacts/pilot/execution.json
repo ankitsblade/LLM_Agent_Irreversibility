@@ -1,0 +1,20 @@
+{
+  "scope": "authorized_exploratory_small_model_pilots",
+  "started_utc": "2026-11-21T15:04:45.298756+00:00",
+  "stages": [
+    {
+      "script": "scripts/smoke_pilot_model.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-21T15:04:45.337928+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-21T15:05:01.775793+00:00"
+    },
+    {
+      "script": "scripts/run_pilot_features.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-21T15:05:01.783944+00:00",
+      "status": "running"
+    }
+  ]
+}

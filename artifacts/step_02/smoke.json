@@ -1,0 +1,126 @@
+{
+  "recorded_utc": "2026-11-21T14:53:30.084840+00:00",
+  "evidence_type": "synthetic_architecture_smoke_only",
+  "versions": {
+    "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "torch": "2.7.1+cu126",
+    "transformers": "5.8.1",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.50.2",
+    "huggingface-hub": "1.15.0",
+    "numpy": "2.2.5",
+    "scipy": "1.15.2",
+    "scikit-learn": "1.6.1",
+    "scienceworld": "1.2.3",
+    "psutil": "7.0.0",
+    "statsmodels": "0.14.5"
+  },
+  "cuda_available": true,
+  "checks": [
+    {
+      "family": "qwen2",
+      "status": "passed",
+      "quantized_linear_count": 14,
+      "forward_seconds": 0.6315758000000642,
+      "raw_block_shapes": {
+        "1": [
+          1,
+          64,
+          128
+        ],
+        "2": [
+          1,
+          64,
+          128
+        ]
+      },
+      "returned_hidden_shapes": [
+        [
+          1,
+          64,
+          128
+        ],
+        [
+          1,
+          64,
+          128
+        ],
+        [
+          1,
+          64,
+          128
+        ]
+      ],
+      "raw_final_equals_returned_final": false,
+      "cache_vs_no_cache_tokens_equal": true,
+      "repeat_tokens_equal": true,
+      "zero_hook_tokens_equal": true,
+      "zero_hook_sequence_lengths": [
+        64,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "perturbation_logit_max_difference": 0.28466796875,
+      "hook_cleanup_exact": true
+    },
+    {
+      "family": "llama",
+      "status": "passed",
+      "quantized_linear_count": 14,
+      "forward_seconds": 0.014002800000525895,
+      "raw_block_shapes": {
+        "1": [
+          1,
+          64,
+          128
+        ],
+        "2": [
+          1,
+          64,
+          128
+        ]
+      },
+      "returned_hidden_shapes": [
+        [
+          1,
+          64,
+          128
+        ],
+        [
+          1,
+          64,
+          128
+        ],
+        [
+          1,
+          64,
+          128
+        ]
+      ],
+      "raw_final_equals_returned_final": false,
+      "cache_vs_no_cache_tokens_equal": true,
+      "repeat_tokens_equal": true,
+      "zero_hook_tokens_equal": true,
+      "zero_hook_sequence_lengths": [
+        64,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "perturbation_logit_max_difference": 0.24853515625,
+      "hook_cleanup_exact": true
+    }
+  ],
+  "peak_cuda_allocated_bytes": 35106816,
+  "status": "passed"
+}

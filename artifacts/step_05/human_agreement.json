@@ -1,0 +1,10 @@
+{
+  "status": "pending",
+  "valid_labels_A_B": [
+    0,
+    0
+  ],
+  "required_each": 100,
+  "kappa": null,
+  "reason": "Do not replace missing human annotations with assistant labels"
+}

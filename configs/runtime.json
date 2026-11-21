@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "purpose": "step_02_feasibility_only",
+  "seed": 17,
+  "split_seeds": [17, 29, 43],
+  "bootstrap_seed": 20261121,
+  "bootstrap_resamples": 1000,
+  "do_sample": false,
+  "batch_size": 1,
+  "max_input_tokens": 4096,
+  "max_new_tokens_tool": 256,
+  "max_new_tokens_judgment": 32,
+  "max_tool_turns": 15,
+  "cpu_threads": 4,
+  "cuda_budget_mib": 2800,
+  "minimum_free_ram_gib": 3,
+  "minimum_free_disk_gib_after_download": 8,
+  "large_model_execution": "blocked_pending_measured_pilot",
+  "candidate_precision": "nf4_double_quant_fp16_compute_with_explicit_cpu_offload",
+  "research_precision_status": "not_adopted",
+  "models": [
+    {
+      "id": "Qwen/Qwen2.5-7B-Instruct",
+      "role": "required_primary"
+    },
+    {
+      "id": "meta-llama/Llama-3.1-8B-Instruct",
+      "role": "required_second_family"
+    }
+  ]
+}

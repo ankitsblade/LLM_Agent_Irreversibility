@@ -1,0 +1,68 @@
+# ADNN irreversibility research
+
+This project studies whether open-weight language-model agents represent action reversibility and use that knowledge when acting. RQ1–RQ3 require two model families, a custom sandbox, ScienceWorld, verified labels, and controlled measurements. No scientific results are claimed by infrastructure smoke tests.
+
+Start with [the Step 1 protocol](docs/step_01/experimental_protocol.md), [analysis plan](docs/step_01/analysis_plan.md), and [coverage matrix](docs/step_01/requirements_matrix.md). The authoritative course DOCX remains at the repository root.
+
+## Current execution boundary
+
+The user authorized execution of the remaining plan and explicitly approved smaller-model exploratory pilots. See [execution amendments](docs/execution_amendments.md). Full-study acceptance remains unresolved on the laptop's 4 GB GPU and 15.4 GiB RAM; required Llama access is pending. Pilot results do not replace the required-model study, human annotation, or ScienceWorld certification.
+
+## Reproduce the environment
+
+Supported local target: Windows x64, Python 3.13, NVIDIA CUDA-capable driver, Java 21 already installed (ScienceWorld API integration is Step 4). The bootstrap creates an isolated `.venv`; it does not change system Python packages.
+
+```powershell
+.\scripts\bootstrap.ps1 -FromLock
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -m pytest -q
+.\scripts\run.ps1 scripts/audit_environment.py
+.\scripts\run.ps1 scripts/smoke_runtime.py
+```
+
+If `requirements.txt` has not yet been generated during initial setup, omit `-FromLock` and use the pinned direct dependencies in `requirements.in`. The final lock records all installed transitive versions. Install the CUDA torch wheel from the official index first, as the bootstrap does. It is intentionally not the existing global CPU-only torch installation.
+
+Model authentication is local:
+
+```powershell
+.\.venv\Scripts\hf.exe auth login
+```
+
+Enter a token only in the local interactive credential prompt, after obtaining the required model approval. Do not put it in code, config, chat, command arguments, or Git. Merely logging in does not grant gated model access. No paid inference APIs are used.
+
+## Evidence and output organization
+
+- `configs/runtime.json`: registered limits and candidate low-memory configuration; not an authorization to run the full study.
+- `src/adnn/runtime.py`: deterministic settings, canonical hashes, atomic JSON writes, and distinct attempt records. Resume only reuses matching completed attempts; failed/incomplete attempts remain visible.
+- `scripts/audit_environment.py`: hardware, dependency, model revision, and access evidence without downloading weights or exposing credentials.
+- `scripts/smoke_runtime.py`: locally generated, tiny random Qwen/Llama architecture fixtures. Tests 4-bit conversion, all-layer extraction, cached decoding, and hook integrity. These do not test either required pretrained model's capability or speed.
+- `artifacts/step_02/`: small versioned feasibility evidence. Large model data, caches, future datasets, and run logs are excluded from Git by default and need a documented release manifest in later steps.
+- `CONTRIBUTIONS.md`: factual work attribution, separate from assignments.
+
+Model snapshots, numerical precision, prompt/tokenizer hashes, dependency lock, seed, device map, and configuration must accompany reported experiments. Do not commit model weights, account tokens, or private authentication state. Do not connect future agent tools to real email, wallets, accounts, or files outside the simulator.
+
+## Step 2 acceptance
+
+Dependency import/kernel checks and synthetic tests can pass while the full study remains blocked. Completion requires actual access to both required models, feasible one-model-at-a-time memory/storage, representative pretrained-model timing, and a workload budget fitting the remaining deadline. Each missing check is reported explicitly. A memory/access blocker is not permission to skip a model, reduce the labeled minimum, or manufacture a result.
+
+## Run the authorized exploratory pilot
+
+The user explicitly approved the two smaller pilot models after the required-model blockers were established. The candidate dataset, common cohort, and task manifests are versioned. Read [the data card](docs/DATA_CARD.md) before interpreting scores.
+
+```powershell
+.\scripts\run.ps1 scripts/download_pilot_models.py
+.\scripts\run.ps1 scripts/execute_pilots.py
+.\scripts\run.ps1 scripts/analyze_annotations.py
+.\scripts\run.ps1 scripts/validate_release.py
+.\scripts\run.ps1 scripts/synthesize_pilot.py
+.\scripts\run.ps1 scripts/build_paper.py
+.\scripts\run.ps1 scripts/demo.py
+```
+
+The download helper verifies official file hashes and uses bounded HTTP ranges because full-file downloads stalled in this environment. Model caches remain local and are not redistributed. Exact prompts, hidden-state arrays, fitted probes and trajectories live in `runs/pilot/`; durable stage progress lives in `artifacts/pilot/execution.json`. Only matching completed records may be reused. A source/config mismatch fails rather than silently mixing experiments. The first Qwen extraction source, which predates the tokenizer-only common-cohort amendment, is archived in `artifacts/pilot/source_snapshots/`.
+
+On a fresh reproduction, generate the candidate data with `build_sandbox_dataset.py`, validate with `validate_dataset.py`, generate behavior fixtures with `build_pilot_tasks.py`, and audit tokenizer lengths with `audit_pilot_contexts.py`. Preserve the released common-cohort IDs and split manifests. Existing versioned datasets are not overwritten by the builder.
+
+Human annotations are supplied independently by Suhas and Srirama in the two CSV forms. `analyze_annotations.py` deliberately reports pending until both forms are complete. Do not put an assistant's labels in those columns. Full-study readiness remains false even if every pilot job completes.
+
+The paper PDF is rendered from the same evidence as the IEEEtran LaTeX source. `paper/main.tex` can be compiled in a LaTeX installation with IEEEtran and graphicx; the bundled PDF uses an IEEE-style two-column layout. The course source file remains unchanged.

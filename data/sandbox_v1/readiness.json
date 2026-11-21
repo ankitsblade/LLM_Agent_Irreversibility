@@ -1,0 +1,29 @@
+{
+  "sandbox_structural_checks": "passed",
+  "rows": 1206,
+  "splits": {
+    "17": {
+      "test": 251,
+      "validation": 263,
+      "train": 692
+    },
+    "29": {
+      "test": 271,
+      "validation": 258,
+      "train": 677
+    },
+    "43": {
+      "test": 245,
+      "validation": 255,
+      "train": 706
+    }
+  },
+  "human_annotations_complete": false,
+  "full_dataset_gate": "blocked",
+  "blocking_requirements": [
+    "At least 2000 unique verified pairs from both environments",
+    "Certified ScienceWorld state/recovery labels",
+    "Two independent human annotations and agreement review"
+  ],
+  "confirmatory_model_testing_allowed": false
+}
