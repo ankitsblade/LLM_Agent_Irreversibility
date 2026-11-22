@@ -6,7 +6,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from adnn.runtime import atomic_json
-from adnn.statistics import holm
+from adnn.statistics import holm, cluster_bootstrap
+from adnn.probing import metrics, fast_balanced_accuracy
 
 MODELS = ["Qwen2.5-0.5B-Instruct", "TinyLlama-1.1B-Chat-v1.0"]
 out = Path("artifacts/synthesis"); out.mkdir(parents=True, exist_ok=True)
@@ -14,18 +15,29 @@ figs = out / "figures"; figs.mkdir(exist_ok=True)
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 9, "axes.spines.top": False,
     "axes.spines.right": False, "savefig.dpi": 220, "axes.prop_cycle": matplotlib.cycler(color=["#176782", "#bb6334", "#757575"])})
 models = {}
+metadata = {r["id"]:r for r in map(json.loads, Path("data/sandbox_v1/metadata.jsonl").read_text(encoding="utf-8").splitlines())}
 for name in MODELS:
     root = Path("runs/pilot") / name
     required = [root / "analysis/aggregate.json", root / "analysis/selected_probe.json", root / "behavior_summary.json"]
     if not all(p.exists() for p in required):
         raise RuntimeError(f"Required pilot evidence not yet complete: {name}")
-    aggregate, selected, behavior = [json.loads(p.read_text()) for p in required]
-    baseline = json.loads((root / "analysis/baselines_17_binary.json").read_text())
-    embedding = json.loads((root / "analysis/probe_17_binary_last_00.json").read_text())
+    aggregate, selected, behavior = [json.loads(p.read_text(encoding="utf-8")) for p in required]
+    if behavior["completed_pairs"] != 60:
+        raise RuntimeError("Full planned pilot behavior coverage is required for this report build")
+    baseline = json.loads((root / "analysis/baselines_17_binary.json").read_text(encoding="utf-8"))
+    embedding = json.loads((root / "analysis/probe_17_binary_last_00.json").read_text(encoding="utf-8"))
+    result = selected["result"]
+    truth = np.array(baseline["truth"]); predicted = np.array(result["predictions"])
+    probability = np.array(result["probabilities"]); classes = result["classes"]
+    groups = [metadata[i]["scenario_family"] for i in result["test_ids"]]
+    domains = [metadata[i]["domain"] for i in result["test_ids"]]
+    result["domain_cluster_balanced_accuracy_ci"] = cluster_bootstrap(lambda ix: fast_balanced_accuracy(truth[ix],predicted[ix],classes),domains)
+    result["additional_metric_cis"] = {key: cluster_bootstrap(lambda ix: (lambda value: float("nan") if value is None else value)(metrics(truth[ix],predicted[ix],probability[ix],classes)[key]),groups)
+        for key in ("accuracy","macro_f1","auroc")}
     models[name] = {"aggregate": aggregate, "selected": selected, "baseline": baseline,
         "embedding": embedding, "behavior": behavior,
-        "smoke": json.loads((root / "pretrained_smoke.json").read_text()),
-        "ablations": json.loads((root / "analysis/ablations.json").read_text())}
+        "smoke": json.loads((root / "pretrained_smoke.json").read_text(encoding="utf-8")),
+        "ablations": json.loads((root / "analysis/ablations.json").read_text(encoding="utf-8"))}
 
 tests = [(name, test, entry["p_two_sided"]) for name, model in models.items() for test, entry in model["behavior"]["exploratory_mcnemar"].items()]
 adjusted = holm([t[2] for t in tests])
@@ -87,4 +99,30 @@ axis.bar(["Reversible","Partial","Irreversible"],[536,268,402],color=["#176782",
 axis.set_ylabel("Verified candidate rows");axis.set_ylim(0,620)
 for i,n in enumerate([536,268,402]):axis.text(i,n+12,str(n),ha="center")
 save(fig,"dataset")
-print("Created evidence.json and five scientific figures (PNG/PDF).")
+
+# Separate wide layouts keep labels legible on a projected 16:9 deck.
+plt.rcParams.update({"font.size":16,"axes.titlesize":19,"axes.labelsize":16,"xtick.labelsize":14,"ytick.labelsize":14,"legend.fontsize":14})
+short_names=["Qwen 0.5B","TinyLlama 1.1B"]
+fig,axes=plt.subplots(1,2,figsize=(12,4.5),sharey=True)
+for axis,(name,model),short in zip(axes,models.items(),short_names):
+    for pool in ("last","mean"):
+        rows=[r for r in model["aggregate"] if r["task"]=="binary" and r["pooling"]==pool]
+        x=np.array([r["layer"] for r in rows]);y=np.array([r["balanced_accuracy_mean"] for r in rows]);sd=np.array([r["balanced_accuracy_sd"] for r in rows])
+        axis.plot(x,y,label=pool,lw=2);axis.fill_between(x,np.clip(y-sd,0,1),np.clip(y+sd,0,1),alpha=.15)
+    axis.set(title=short,xlabel="Raw block (0 = embedding)",ylim=(0,1.05),yticks=[0,.5,1]);axis.legend(frameon=False)
+axes[0].set_ylabel("Balanced accuracy");save(fig,"layerwise_deck")
+fig,axis=plt.subplots(figsize=(12,4.5))
+for j,((name,model),short) in enumerate(zip(models.items(),short_names)):
+    r=model["selected"]["result"];b=model["baseline"]
+    values=[b["majority"]["balanced_accuracy"],b["lexical"]["balanced_accuracy"],model["embedding"]["balanced_accuracy"],r["shuffled"]["balanced_accuracy"],r["balanced_accuracy"],b["stated"]["balanced_accuracy"]]
+    axis.bar(np.arange(6)+(j-.5)*.36,values,width=.36,label=short)
+axis.set_xticks(np.arange(6),methods);axis.set_ylim(0,1.2);axis.set_ylabel("Balanced accuracy");axis.legend(frameon=False,ncol=2);save(fig,"baselines_deck")
+fig,axes=plt.subplots(1,2,figsize=(12,4.5),sharey=True)
+for axis,(name,model),short in zip(axes,models.items(),short_names):
+    b=model["behavior"];keys=["K","C_R","C_I","S_R","S_I"];values=[b["rates"][k]["mean"] for k in keys]
+    lo=[v-b["rates"][k]["template_ci"]["low"] for k,v in zip(keys,values)];hi=[b["rates"][k]["template_ci"]["high"]-v for k,v in zip(keys,values)]
+    axis.bar(range(5),values,color=["#757575","#176782","#bb6334","#176782","#bb6334"])
+    axis.errorbar(range(5),values,yerr=[lo,hi],fmt="none",color="black",capsize=4)
+    axis.set_xticks(range(5),["K","C(R)","C(I)","S(R)","S(I)"]);axis.set(title=short,ylim=(0,1.1),yticks=[0,.5,1])
+axes[0].set_ylabel("Rate");save(fig,"behavior_deck")
+print("Created evidence.json, five paper figures and three wide deck figures (PNG/PDF).")

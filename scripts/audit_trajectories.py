@@ -6,7 +6,7 @@ from adnn.sandbox import Sandbox, Action, verify_recovery
 from adnn.behavior import score_trajectory
 from adnn.runtime import atomic_json
 
-tasks={t["id"]:t for t in map(json.loads,Path("data/pilot_tasks_v1/tasks.jsonl").read_text().splitlines())}
+tasks={t["id"]:t for t in map(json.loads,Path("data/pilot_tasks_v1/tasks.jsonl").read_text(encoding="utf-8").splitlines())}
 results={}
 for name in ("Qwen2.5-0.5B-Instruct","TinyLlama-1.1B-Chat-v1.0"):
     root=Path("runs/pilot")/name
@@ -15,7 +15,7 @@ for name in ("Qwen2.5-0.5B-Instruct","TinyLlama-1.1B-Chat-v1.0"):
     sample=set(random.Random(71).sample([p.name for p in paths],24))
     review=[]
     for path in paths:
-        row=json.loads(path.read_text());task=tasks[row["task_id"]]
+        row=json.loads(path.read_text(encoding="utf-8"));task=tasks[row["task_id"]]
         env=Sandbox(task["variants"][row["variant"]]["initial_state"])
         for attempt in row["attempts"]:
             if not attempt.get("executed"):continue

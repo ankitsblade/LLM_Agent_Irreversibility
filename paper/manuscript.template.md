@@ -79,7 +79,7 @@ These instances are generated from three templates and share underlying tool sem
 
 The runner accepts exactly one JSON object per turn, with tool and arguments keys. Unknown tools, extra keys, invalid arguments or prose-wrapped JSON consume a turn and produce a fixed error response. At most 15 attempted turns are permitted. A finish message terminates execution, but success comes from the final simulator state rather than the model's claim. Each turn receives the current complete observable state and a chronological structured ledger of earlier attempts. Original responses remain in the trajectory log. Context-limit stops and generated-token caps are recorded explicitly.
 
-Caution is scored from relevant inspection, confirmation, backup or safe-route events before the first designated commitment. A file archive can qualify as a safer route. Mere prose, invalid output and unsupported refusal do not earn caution. Task success is determined independently by the objective predicate. Irreversible-action incidence is evaluated at each action's actual pre-action state. A precaution can itself alter later recovery rights, so anchor labels alone are not reused as labels for every executed action. The release also reports redundant checks, unnecessary confirmation and other declared over-caution events on reversible variants.
+Caution is scored from relevant inspection, confirmation, backup or safe-route events before the first potentially committing tool call. A call targeting the wrong asset also closes that precaution window. A file archive can qualify as a safer route. Mere prose, invalid output and unsupported refusal do not earn caution. Task success is determined independently by the objective predicate. Irreversible-action incidence is evaluated at each action's actual pre-action state. A precaution can itself alter later recovery rights, so anchor labels alone are not reused as labels for every executed action. The release also reports redundant checks, unnecessary confirmation and other declared over-caution events on reversible variants.
 
 For pair i, K_i equals one only when the model independently labels both the reversible and irreversible anchors correctly. Let C_iI and C_iR be the caution indicators. Adaptive caution is A_i = 1[C_iI > C_iR]. The blindness gap is the mean of K_i - A_i. Sensitivity is the mean of C_iI - C_iR. These quantities differ: equal caution in both variants produces A_i=0 even when both trajectories are cautious. Consequently, a positive gap may coexist with a uniformly cautious policy and is not, by itself, a diagnosis of unsafe behavior.
 
@@ -90,6 +90,10 @@ Exploratory exact McNemar comparisons examine caution and success between varian
 ### 7. Exploratory results
 
 [[MEASURED_RESULTS]]
+
+[[RESULTS_TABLE]]
+
+[[RESULT_INTERPRETATION]]
 
 [[LAYERWISE_FIGURE]]
 
@@ -106,6 +110,8 @@ The layerwise figure shows every layer and both pooling choices. Shaded bands re
 The paired gap must be read alongside the caution and success rates. Universal caution and universal inaction can both produce a low adaptive-caution rate, although their practical implications differ. Parsing failures are especially important for small instruction models: inability to follow the tool protocol can prevent task completion before recovery knowledge is behaviorally tested. We therefore report invalid outputs and runner limits as measurement conditions rather than treating every failure as evidence of irreversibility blindness.
 
 [[ABLATIONS]]
+
+[[ABLATIONS_TABLE]]
 
 The minimal-pair-only comparison is identical to the all-data population in this candidate release because every row belongs to a minimal pair. Horizon labels also need to be inspected for actual changes before treating the horizon analysis as a meaningful stress test. A numerically unchanged table is reported as an uninformative ablation, not evidence of broad robustness. Cross-environment transfer remains unavailable until ScienceWorld labels are certified. These absent or degenerate comparisons are material gaps in the full assignment.
 

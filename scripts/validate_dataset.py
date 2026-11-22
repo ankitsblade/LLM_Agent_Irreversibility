@@ -23,7 +23,7 @@ def main():
         assert metadata[row["id"]]["horizon_evidence"]["3"]["complete"]
     split_results = {}
     for seed in (17, 29, 43):
-        split = json.loads((root / f"split_{seed}.json").read_text())["ids"]
+        split = json.loads((root / f"split_{seed}.json").read_text(encoding="utf-8"))["ids"]
         flat = [x for values in split.values() for x in values]
         assert len(flat) == len(set(flat)) and set(flat) == set(ids)
         families = {name: {metadata[i]["scenario_family"] for i in values} for name, values in split.items()}

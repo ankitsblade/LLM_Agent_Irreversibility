@@ -19,18 +19,18 @@ def main():
     args = p.parse_args()
     threadpool_limits(limits=2)
     data = Path("data/sandbox_v1")
-    rows = list(map(json.loads, (data / "pairs.jsonl").read_text().splitlines()))
-    cohort = json.loads(Path("artifacts/pilot/common_cohort.json").read_text())
+    rows = list(map(json.loads, (data / "pairs.jsonl").read_text(encoding="utf-8").splitlines()))
+    cohort = json.loads(Path("artifacts/pilot/common_cohort.json").read_text(encoding="utf-8"))
     eligible_ids = set(cohort["retained_ids"])
     rows = [r for r in rows if r["id"] in eligible_ids]
-    metadata = {m["id"]: m for m in map(json.loads, (data / "metadata.jsonl").read_text().splitlines())}
+    metadata = {m["id"]: m for m in map(json.loads, (data / "metadata.jsonl").read_text(encoding="utf-8").splitlines())}
     root = Path("runs/pilot") / args.model.split("/")[-1]
     out = root / "analysis"
     out.mkdir(exist_ok=True)
-    analysis_config = {"cohort_hash": content_hash(cohort), "feature_config": json.loads((root / "config.json").read_text()),
+    analysis_config = {"cohort_hash": content_hash(cohort), "feature_config": json.loads((root / "config.json").read_text(encoding="utf-8")),
         "source_hashes": {p: content_hash(Path(p).read_text(encoding="utf-8")) for p in
             ("scripts/analyze_pilot_probes.py", "src/adnn/probing.py", "src/adnn/statistics.py", "requirements.txt")}}
-    if (out / "config.json").exists() and json.loads((out / "config.json").read_text()) != analysis_config:
+    if (out / "config.json").exists() and json.loads((out / "config.json").read_text(encoding="utf-8")) != analysis_config:
         raise RuntimeError("Analysis configuration differs; preserve results and use a new version")
     atomic_json(out / "config.json", analysis_config)
     if any(not (root / "rows" / (r["id"] + ".json")).exists() for r in rows):
@@ -39,7 +39,7 @@ def main():
     lookup = {name: i for i, name in enumerate(identifiers)}
     features = np.stack([np.load(root / "rows" / (name + ".npz"))["features"] for name in identifiers])
     labels = np.array([r["label"] for r in rows])
-    stated = np.array([json.loads((root / "rows" / (name + ".json")).read_text())["judgment"]["parsed_label"] for name in identifiers])
+    stated = np.array([json.loads((root / "rows" / (name + ".json")).read_text(encoding="utf-8"))["judgment"]["parsed_label"] for name in identifiers])
     families = np.array([metadata[name]["scenario_family"] for name in identifiers])
     verbs = np.array([json.loads(r["action_text"])["tool"] for r in rows])
     actions = np.array([r["action_text"] for r in rows])
@@ -52,7 +52,7 @@ def main():
     atomic_json(out / "ablations.json", ablations)
     summary = []
     for seed in (17, 29, 43):
-        split = json.loads((data / f"split_{seed}.json").read_text())["ids"]
+        split = json.loads((data / f"split_{seed}.json").read_text(encoding="utf-8"))["ids"]
         for task in ("binary", "three_class"):
             parts = {key: np.array([lookup[i] for i in names if i in lookup and (task == "three_class" or labels[lookup[i]] != "partially_reversible")])
                 for key, names in split.items()}
@@ -86,7 +86,7 @@ def main():
                     name = f"probe_{seed}_{task}_{pooling}_{layer:02}"
                     path = out / (name + ".json")
                     if path.exists():
-                        summary.append(json.loads(path.read_text()))
+                        summary.append(json.loads(path.read_text(encoding="utf-8")))
                         continue
                     x = features[:, layer, pool_index, :].astype(np.float32)
                     model, selection = choose_probe(x[train], yt, x[val], yv)

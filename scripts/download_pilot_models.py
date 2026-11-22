@@ -6,7 +6,7 @@ import download_torch_wheel as ranged
 from adnn.runtime import atomic_json, utc_now
 
 out = Path("artifacts/pilot/models.json")
-records = json.loads(out.read_text()) if out.exists() else {}
+records = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {}
 for name in ("Qwen/Qwen2.5-0.5B-Instruct", "TinyLlama/TinyLlama-1.1B-Chat-v1.0"):
     revision = records.get(name, {}).get("revision") or HfApi().model_info(name).sha
     records[name] = {"revision": revision, "status": "downloading", "scope": "exploratory_small_model_pilot", "recorded_utc": utc_now()}

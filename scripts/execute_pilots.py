@@ -9,11 +9,11 @@ from adnn.runtime import atomic_json, utc_now
 
 root = Path("artifacts/pilot")
 root.mkdir(parents=True, exist_ok=True)
-environment = dict(os.environ, PYTHONHASHSEED="17", CUBLAS_WORKSPACE_CONFIG=":4096:8",
+environment = dict(os.environ, PYTHONHASHSEED="17", PYTHONUTF8="1", CUBLAS_WORKSPACE_CONFIG=":4096:8",
     TOKENIZERS_PARALLELISM="false", HF_HUB_DISABLE_TELEMETRY="1", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2")
 status = {"scope": "authorized_exploratory_small_model_pilots", "started_utc": utc_now(), "stages": []}
 if (root / "execution.json").exists():
-    previous = json.loads((root / "execution.json").read_text())
+    previous = json.loads((root / "execution.json").read_text(encoding="utf-8"))
     history = root / "execution_history"
     history.mkdir(exist_ok=True)
     atomic_json(history / (str(time.time_ns()) + ".json"), previous)
@@ -41,7 +41,7 @@ try:
     for model in ("Qwen/Qwen2.5-0.5B-Instruct", "TinyLlama/TinyLlama-1.1B-Chat-v1.0"):
         wait_start = time.monotonic()
         while True:
-            records = json.loads((root / "models.json").read_text()) if (root / "models.json").exists() else {}
+            records = json.loads((root / "models.json").read_text(encoding="utf-8")) if (root / "models.json").exists() else {}
             if records.get(model, {}).get("status") == "downloaded": break
             if time.monotonic()-wait_start > 7200: raise TimeoutError("Pinned model download unavailable after two hours")
             time.sleep(5)

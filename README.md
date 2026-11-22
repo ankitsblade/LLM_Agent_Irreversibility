@@ -51,18 +51,22 @@ The user explicitly approved the two smaller pilot models after the required-mod
 
 ```powershell
 .\scripts\run.ps1 scripts/download_pilot_models.py
-.\scripts\run.ps1 scripts/execute_pilots.py
+.\scripts\run.ps1 scripts/resume_pilots.py
 .\scripts\run.ps1 scripts/analyze_annotations.py
 .\scripts\run.ps1 scripts/validate_release.py
 .\scripts\run.ps1 scripts/synthesize_pilot.py
 .\scripts\run.ps1 scripts/build_paper.py
+.\scripts\run.ps1 scripts/compile_paper.py
+.\scripts\run.ps1 scripts/build_presentation_pdf.py
 .\scripts\run.ps1 scripts/demo.py
 ```
 
-The download helper verifies official file hashes and uses bounded HTTP ranges because full-file downloads stalled in this environment. Model caches remain local and are not redistributed. Exact prompts, hidden-state arrays, fitted probes and trajectories live in `runs/pilot/`; durable stage progress lives in `artifacts/pilot/execution.json`. Only matching completed records may be reused. A source/config mismatch fails rather than silently mixing experiments. The first Qwen extraction source, which predates the tokenizer-only common-cohort amendment, is archived in `artifacts/pilot/source_snapshots/`.
+The download helper verifies official file hashes and uses bounded HTTP ranges because full-file downloads stalled in this environment. Model caches remain local and are not redistributed. Exact prompts, hidden-state arrays, fitted probes and trajectories live in `runs/pilot/`; current stage progress lives in `artifacts/pilot/resumed_execution.json`. The original `execution.json` is retained as interrupted-run history. Only matching completed records may be reused. A source/config mismatch fails rather than silently mixing experiments. The first Qwen extraction source, which predates the tokenizer-only common-cohort amendment, is archived in `artifacts/pilot/source_snapshots/`.
 
 On a fresh reproduction, generate the candidate data with `build_sandbox_dataset.py`, validate with `validate_dataset.py`, generate behavior fixtures with `build_pilot_tasks.py`, and audit tokenizer lengths with `audit_pilot_contexts.py`. Preserve the released common-cohort IDs and split manifests. Existing versioned datasets are not overwritten by the builder.
 
 Human annotations are supplied independently by Suhas and Srirama in the two CSV forms. `analyze_annotations.py` deliberately reports pending until both forms are complete. Do not put an assistant's labels in those columns. Full-study readiness remains false even if every pilot job completes.
 
-The paper PDF is rendered from the same evidence as the IEEEtran LaTeX source. `paper/main.tex` can be compiled in a LaTeX installation with IEEEtran and graphicx; the bundled PDF uses an IEEE-style two-column layout. The course source file remains unchanged.
+The paper PDF and IEEEtran LaTeX source use the same evidence. Run `prepare_tex_engine.py` once to obtain the verified official Tectonic 0.17.0 executable, then `compile_paper.py` to produce the standard IEEEtran PDF. The report builder also provides a ReportLab fallback, explicitly identified in its validation record. The course source file remains unchanged.
+
+`resume_pilots.py` verifies complete saved feature checkpoints, resumes missing trajectories, and builds analysis/artifacts after both models finish. `execute_pilots.py` is the original fresh-run orchestrator. The resumed driver writes `artifacts/pilot/resumed_execution.json`; a running status is not a completion claim. Visual review and packaging remain separate final steps. On Windows, launch long jobs with `Start-Process -WindowStyle Hidden` if they need to survive a chat-session interruption.

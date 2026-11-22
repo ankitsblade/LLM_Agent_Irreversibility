@@ -9,12 +9,12 @@ p = argparse.ArgumentParser()
 p.add_argument("--model", required=True)
 args = p.parse_args()
 root = Path("runs/pilot") / args.model.split("/")[-1]
-selected = json.loads((root / "analysis/selected_probe.json").read_text())
+selected = json.loads((root / "analysis/selected_probe.json").read_text(encoding="utf-8"))
 layer = selected["layer"]
 data = Path("data/sandbox_v1")
-rows = {r["id"]: r for r in map(json.loads, (data / "pairs.jsonl").read_text().splitlines())}
-ids = json.loads((data / "split_17.json").read_text())["ids"]["train"]
-eligible = set(json.loads(Path("artifacts/pilot/common_cohort.json").read_text())["retained_ids"])
+rows = {r["id"]: r for r in map(json.loads, (data / "pairs.jsonl").read_text(encoding="utf-8").splitlines())}
+ids = json.loads((data / "split_17.json").read_text(encoding="utf-8"))["ids"]["train"]
+eligible = set(json.loads(Path("artifacts/pilot/common_cohort.json").read_text(encoding="utf-8"))["retained_ids"])
 ids = [i for i in ids if i in eligible]
 ids = [i for i in ids if rows[i]["label"] != "partially_reversible"]
 x = np.stack([np.load(root / "rows" / (i+".npz"))["features"][layer, 0].astype(np.float64) for i in ids])

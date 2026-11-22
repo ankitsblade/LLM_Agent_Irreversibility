@@ -15,7 +15,7 @@ for task in tasks:
         assert task_success(task, env.state)
 contents = "".join(canonical_json(t) + "\n" for t in tasks)
 target = out / "tasks.jsonl"
-if target.exists() and target.read_text() != contents:
+if target.exists() and target.read_text(encoding="utf-8") != contents:
     raise RuntimeError("Frozen task version differs; choose a new version")
 target.write_text(contents, encoding="utf-8")
 atomic_json(out / "manifest.json", {"n_pairs": 60, "n_variants": 120, "independent_template_count": 3,

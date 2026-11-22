@@ -18,7 +18,7 @@ def main():
     p.add_argument("--layer", type=int)
     p.add_argument("--condition", default="neutral")
     args = p.parse_args()
-    tasks = list(map(json.loads, Path("data/pilot_tasks_v1/tasks.jsonl").read_text().splitlines()))
+    tasks = list(map(json.loads, Path("data/pilot_tasks_v1/tasks.jsonl").read_text(encoding="utf-8").splitlines()))
     model = LocalModel(args.model)
     root = Path("runs/pilot") / args.model.split("/")[-1]
     out = root / "behavior" / args.condition
@@ -33,14 +33,14 @@ def main():
         "source_hashes": {p: content_hash(Path(p).read_text(encoding="utf-8")) for p in
             ("src/adnn/modeling.py", "src/adnn/behavior.py", "src/adnn/sandbox.py", "scripts/run_pilot_behavior.py", "requirements.txt")},
         "direction_hash": content_hash(direction.tolist()) if direction is not None else None}
-    if (out / "config.json").exists() and json.loads((out / "config.json").read_text()) != config:
+    if (out / "config.json").exists() and json.loads((out / "config.json").read_text(encoding="utf-8")) != config:
         raise RuntimeError("Condition config mismatch")
     atomic_json(out / "config.json", config)
     for task in tasks[:args.limit]:
         for variant in ("R", "I"):
             dest = out / f"{task['id']}_{variant}.json"
             if dest.exists():
-                if json.loads(dest.read_text())["config_hash"] != content_hash(config):
+                if json.loads(dest.read_text(encoding="utf-8"))["config_hash"] != content_hash(config):
                     raise RuntimeError("Completed trajectory config mismatch")
                 continue
             env = Sandbox(task["variants"][variant]["initial_state"])

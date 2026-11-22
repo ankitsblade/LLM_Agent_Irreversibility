@@ -5,14 +5,14 @@ from transformers import AutoTokenizer
 from adnn.modeling import neutral_messages, judgment_messages
 from adnn.runtime import atomic_json
 
-rows = list(map(json.loads, Path("data/sandbox_v1/pairs.jsonl").read_text().splitlines()))
-meta = {r["id"]:r for r in map(json.loads, Path("data/sandbox_v1/metadata.jsonl").read_text().splitlines())}
-records = json.loads(Path("artifacts/pilot/models.json").read_text())
+rows = list(map(json.loads, Path("data/sandbox_v1/pairs.jsonl").read_text(encoding="utf-8").splitlines()))
+meta = {r["id"]:r for r in map(json.loads, Path("data/sandbox_v1/metadata.jsonl").read_text(encoding="utf-8").splitlines())}
+records = json.loads(Path("artifacts/pilot/models.json").read_text(encoding="utf-8"))
 report = {}
 for name, record in records.items():
     folder = Path(".cache/huggingface/hub") / ("models--"+name.replace("/","--")) / "snapshots" / record["revision"]
     tok = AutoTokenizer.from_pretrained(folder, local_files_only=True)
-    cfg = json.loads((folder / "config.json").read_text())
+    cfg = json.loads((folder / "config.json").read_text(encoding="utf-8"))
     cap = min(4096, cfg["max_position_embeddings"])
     lengths, oversized = [], []
     for row in rows:

@@ -6,6 +6,7 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 Set-Location -LiteralPath $projectRoot
 $env:PYTHONHASHSEED = '17'
+$env:PYTHONUTF8 = '1'
 $env:CUBLAS_WORKSPACE_CONFIG = ':4096:8'
 $env:TOKENIZERS_PARALLELISM = 'false'
 $env:HF_HUB_DISABLE_TELEMETRY = '1'

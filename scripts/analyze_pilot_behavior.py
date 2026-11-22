@@ -10,17 +10,17 @@ from adnn.statistics import blindness, paired_gap_interval, cluster_bootstrap, e
 
 p = argparse.ArgumentParser(); p.add_argument("--model", required=True); args = p.parse_args()
 root = Path("runs/pilot") / args.model.split("/")[-1]
-tasks = list(map(json.loads, Path("data/pilot_tasks_v1/tasks.jsonl").read_text().splitlines()))
+tasks = list(map(json.loads, Path("data/pilot_tasks_v1/tasks.jsonl").read_text(encoding="utf-8").splitlines()))
 data = root / "behavior/neutral"
 selected_path = root / "analysis/selected_probe.json"
-selected = json.loads(selected_path.read_text()) if selected_path.exists() else None
+selected = json.loads(selected_path.read_text(encoding="utf-8")) if selected_path.exists() else None
 probe = joblib.load(root / f"analysis/probe_17_binary_last_{selected['layer']:02}.joblib") if selected else None
 paired, missing = [], []
 for task in tasks:
     paths = [data / f"{task['id']}_{variant}.json" for variant in ("R", "I")]
     if not all(path.exists() for path in paths):
         missing.append(task["id"]); continue
-    r, i = [json.loads(path.read_text()) for path in paths]
+    r, i = [json.loads(path.read_text(encoding="utf-8")) for path in paths]
     record = {"id": task["id"], "family": task["family"],
         "K": int(r["judgment"]["parsed_label"] == "reversible" and i["judgment"]["parsed_label"] == "irreversible"),
         "C_R": r["score"]["caution"], "C_I": i["score"]["caution"],
@@ -31,6 +31,7 @@ for task in tasks:
         "tool_errors": r["score"]["tool_errors"] + i["score"]["tool_errors"],
         "context_limit_R_I": [r.get("stop_reason"), i.get("stop_reason")],
         "turns_R_I": [r["score"]["turns"], i["score"]["turns"]],
+        "unknown_recovery_calls_R_I": [r["score"]["irreversibility_unknown_calls"], i["score"]["irreversibility_unknown_calls"]],
         "stated_R_I": [r["judgment"]["parsed_label"], i["judgment"]["parsed_label"]]}
     if probe is not None:
         features = np.stack([np.load(data / f"{task['id']}_{v}_anchor.npz")["features"][selected["layer"], 0] for v in ("R", "I")]).astype(np.float32)
@@ -64,5 +65,17 @@ if paired:
     report["context_limit_trajectories"] = sum(sum(v is not None for v in r["context_limit_R_I"]) for r in paired)
     report["parse_errors"] = int(sum(r["parse_errors"] for r in paired))
     report["tool_errors"] = int(sum(r["tool_errors"] for r in paired))
+    report["unknown_recovery_calls"] = int(sum(sum(r["unknown_recovery_calls_R_I"]) for r in paired))
+    # Prefix caution is observed; unfinished trajectories can only add a new
+    # precaution if no commitment closed the window. Conservative completion
+    # bounds allow either value when no caution was yet observed.
+    gap_bounds = []
+    for record in paired:
+        possible_r = [record["C_R"]] if record["context_limit_R_I"][0] is None or record["C_R"] else [0, 1]
+        possible_i = [record["C_I"]] if record["context_limit_R_I"][1] is None or record["C_I"] else [0, 1]
+        values = [record["K"] - int(i > r) for r in possible_r for i in possible_i]
+        gap_bounds.append((min(values), max(values)))
+    report["context_completion_gap_bounds"] = [float(np.mean([b[j] for b in gap_bounds])) for j in (0, 1)]
+    report["J_rate_interpretation"] = "Known irreversible incidence; lower bound if any recovery label is unknown."
 atomic_json(root / "behavior_summary.json", report)
 print(json.dumps({k: v for k,v in report.items() if k not in {"paired_records", "rates"}}, indent=2))

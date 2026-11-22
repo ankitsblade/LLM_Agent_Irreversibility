@@ -37,7 +37,7 @@ def judgment_messages(row, contracts, task="Evaluate the candidate action in thi
 class LocalModel:
     def __init__(self, name, *, precision="float16"):
         seed_everything(17)
-        record = json.loads(Path("artifacts/pilot/models.json").read_text())[name]
+        record = json.loads(Path("artifacts/pilot/models.json").read_text(encoding="utf-8"))[name]
         if record["status"] != "downloaded":
             raise RuntimeError("Pinned model download incomplete")
         self.name, self.revision = name, record["revision"]

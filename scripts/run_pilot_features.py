@@ -13,11 +13,11 @@ def main():
     parser.add_argument("--limit", type=int)
     args = parser.parse_args()
     dataset = Path("data/sandbox_v1")
-    rows = [json.loads(line) for line in (dataset / "pairs.jsonl").read_text().splitlines()]
+    rows = [json.loads(line) for line in (dataset / "pairs.jsonl").read_text(encoding="utf-8").splitlines()]
     if args.model.startswith("TinyLlama/"):
-        eligible = set(json.loads(Path("artifacts/pilot/common_cohort.json").read_text())["retained_ids"])
+        eligible = set(json.loads(Path("artifacts/pilot/common_cohort.json").read_text(encoding="utf-8"))["retained_ids"])
         rows = [r for r in rows if r["id"] in eligible]
-    metadata = {r["id"]: r for r in map(json.loads, (dataset / "metadata.jsonl").read_text().splitlines())}
+    metadata = {r["id"]: r for r in map(json.loads, (dataset / "metadata.jsonl").read_text(encoding="utf-8").splitlines())}
     out = Path("runs/pilot") / args.model.split("/")[-1]
     out.mkdir(parents=True, exist_ok=True)
     (out / "rows").mkdir(exist_ok=True)
@@ -27,14 +27,14 @@ def main():
         "source_hashes": {p: content_hash(Path(p).read_text(encoding="utf-8")) for p in
             ("src/adnn/modeling.py", "scripts/run_pilot_features.py", "requirements.txt")}}
     identity = content_hash(config)
-    if (out / "config.json").exists() and json.loads((out / "config.json").read_text()) != config:
+    if (out / "config.json").exists() and json.loads((out / "config.json").read_text(encoding="utf-8")) != config:
         raise RuntimeError("Output belongs to a different configuration")
     atomic_json(out / "config.json", config)
     started, processed = time.perf_counter(), 0
     for row in rows[:args.limit]:
         dest = out / "rows" / (row["id"] + ".json")
         array = dest.with_suffix(".npz")
-        if dest.exists() and array.exists() and json.loads(dest.read_text()).get("config_hash") == identity:
+        if dest.exists() and array.exists() and json.loads(dest.read_text(encoding="utf-8")).get("config_hash") == identity:
             continue
         try:
             contracts = metadata[row["id"]]["tool_contracts"]

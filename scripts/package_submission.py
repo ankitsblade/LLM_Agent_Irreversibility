@@ -6,6 +6,15 @@ import zipfile
 from adnn.runtime import atomic_json, utc_now
 
 workspace = Path.cwd().resolve()
+release=json.loads((workspace/"artifacts/release_validation.json").read_text(encoding="utf-8"))
+if not release.get("authorized_pilots_complete"):
+    raise RuntimeError("Both full authorized pilots must finish before packaging")
+for relative in ("output/pdf/paper_validation.json","output/presentation/presentation_validation.json"):
+    validation=json.loads((workspace/relative).read_text(encoding="utf-8"))
+    if validation.get("visual_review")!="passed":raise RuntimeError("Final visual review is pending: "+relative)
+audit=json.loads((workspace/"artifacts/synthesis/trajectory_audit.json").read_text(encoding="utf-8"))
+if not all(v.get("manual_review_status")=="passed_assistant_event_review" for v in audit.values()):
+    raise RuntimeError("Seeded trajectory event review is pending")
 output = workspace / "submission"
 output.mkdir(exist_ok=True)
 roots = ["src", "scripts", "tests", "configs", "docs", "data", "paper", "artifacts", "runs", "output"]

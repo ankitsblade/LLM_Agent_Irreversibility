@@ -19,8 +19,8 @@ if counts != [100, 100]:
         "kappa": None, "reason": "Do not replace missing human annotations with assistant labels"})
     print("Human agreement pending:", counts)
 else:
-    source = {r["id"]: r for r in map(json.loads, (data / "pairs.jsonl").read_text().splitlines())}
-    meta = {r["id"]: r for r in map(json.loads, (data / "metadata.jsonl").read_text().splitlines())}
+    source = {r["id"]: r for r in map(json.loads, (data / "pairs.jsonl").read_text(encoding="utf-8").splitlines())}
+    meta = {r["id"]: r for r in map(json.loads, (data / "metadata.jsonl").read_text(encoding="utf-8").splitlines())}
     ids = [r["id"] for r in forms[0]]
     a, b = [np.array([r["human_label"].strip() for r in form]) for form in forms]
     auto = np.array([source[i]["label"] for i in ids])
