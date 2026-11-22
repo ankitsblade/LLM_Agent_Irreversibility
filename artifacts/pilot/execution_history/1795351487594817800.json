@@ -1,0 +1,67 @@
+{
+  "started_utc": "2026-11-22T04:45:03.435737+00:00",
+  "status": "running",
+  "stages": [
+    {
+      "script": "scripts/run_pilot_features.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status": "reused_verified_complete_checkpoint",
+      "rows": 1206
+    },
+    {
+      "script": "scripts/run_pilot_behavior.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-22T04:45:14.028888+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T06:14:14.173825+00:00"
+    },
+    {
+      "script": "scripts/analyze_pilot_behavior.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-22T06:14:14.185870+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T06:14:25.914644+00:00"
+    },
+    {
+      "script": "scripts/prepare_steering.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-22T06:14:25.921555+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T06:14:31.188322+00:00"
+    },
+    {
+      "script": "scripts/smoke_pilot_model.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T06:14:31.193009+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T06:15:15.269740+00:00"
+    },
+    {
+      "script": "scripts/run_pilot_features.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T06:15:15.279248+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T07:27:14.120229+00:00"
+    },
+    {
+      "script": "scripts/analyze_pilot_probes.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T07:27:14.131643+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T09:10:06.508759+00:00"
+    },
+    {
+      "script": "scripts/run_pilot_behavior.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T09:10:06.515040+00:00",
+      "status": "running"
+    }
+  ],
+  "scope": "resumed_authorized_exploratory_pilots"
+}

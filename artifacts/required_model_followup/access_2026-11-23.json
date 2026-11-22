@@ -1,0 +1,21 @@
+{
+  "recorded_utc": "2026-11-22T18:50:41.134155+00:00",
+  "user_reported_approval": true,
+  "user_reported_repository": "meta-llama/Llama-3.1-8B",
+  "required_repository": "meta-llama/Llama-3.1-8B-Instruct",
+  "local_token_present": false,
+  "available_host_bytes": 4484968448,
+  "models": [
+    {
+      "model": "meta-llama/Llama-3.1-8B",
+      "http_status": 401,
+      "authenticated_file_access": false
+    },
+    {
+      "model": "meta-llama/Llama-3.1-8B-Instruct",
+      "http_status": 401,
+      "authenticated_file_access": false
+    }
+  ],
+  "weights_downloaded": false
+}

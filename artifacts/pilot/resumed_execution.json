@@ -1,0 +1,116 @@
+{
+  "started_utc": "2026-11-22T12:44:47.594663+00:00",
+  "status": "awaiting_visual_review_and_packaging",
+  "stages": [
+    {
+      "script": "scripts/run_pilot_features.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status": "reused_verified_complete_checkpoint",
+      "rows": 1206
+    },
+    {
+      "script": "scripts/analyze_pilot_behavior.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-22T12:44:57.381297+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T12:45:10.460400+00:00"
+    },
+    {
+      "script": "scripts/prepare_steering.py",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "started_utc": "2026-11-22T12:45:10.467560+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T12:45:17.577168+00:00"
+    },
+    {
+      "script": "scripts/run_pilot_features.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "status": "reused_verified_complete_checkpoint",
+      "rows": 1194
+    },
+    {
+      "script": "scripts/run_pilot_behavior.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T12:45:28.471861+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:38:48.162985+00:00"
+    },
+    {
+      "script": "scripts/analyze_pilot_behavior.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T17:38:48.188490+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:39:01.804564+00:00"
+    },
+    {
+      "script": "scripts/prepare_steering.py",
+      "model": "TinyLlama/TinyLlama-1.1B-Chat-v1.0",
+      "started_utc": "2026-11-22T17:39:01.809319+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:39:08.580211+00:00"
+    },
+    {
+      "script": "scripts/analyze_annotations.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:39:08.584260+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:39:10.684497+00:00"
+    },
+    {
+      "script": "scripts/validate_release.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:39:10.688907+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:39:32.065039+00:00"
+    },
+    {
+      "script": "scripts/audit_trajectories.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:39:32.069682+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:39:33.329429+00:00"
+    },
+    {
+      "script": "scripts/synthesize_pilot.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:39:33.334474+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:39:59.064897+00:00"
+    },
+    {
+      "script": "scripts/build_paper.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:39:59.070579+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:40:00.101442+00:00"
+    },
+    {
+      "script": "scripts/compile_paper.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:40:00.105929+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:40:02.804229+00:00"
+    },
+    {
+      "script": "scripts/build_presentation_pdf.py",
+      "model": null,
+      "started_utc": "2026-11-22T17:40:02.807426+00:00",
+      "status": "completed",
+      "returncode": 0,
+      "finished_utc": "2026-11-22T17:40:03.790612+00:00"
+    }
+  ],
+  "scope": "resumed_authorized_exploratory_pilots",
+  "finished_utc": "2026-11-22T17:40:03.794766+00:00"
+}

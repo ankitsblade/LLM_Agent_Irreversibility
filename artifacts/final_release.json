@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-11-22T19:00:11.335376+00:00",
+  "authorized_pilots_complete": true,
+  "required_full_study_complete": false,
+  "unit_tests": {
+    "passed": 36,
+    "command": "python -m pytest -q"
+  },
+  "dependency_check": "No broken requirements found",
+  "trajectory_replay": {
+    "passed": 240,
+    "assistant_event_summaries_reviewed": 48
+  },
+  "paper": {
+    "body_pages": 7,
+    "total_pages": 8,
+    "format": "IEEEtran",
+    "visual_review": "passed",
+    "embedded_plot_fonts": "CID TrueType"
+  },
+  "slides": {
+    "pages": 14,
+    "local_pdf_review": "passed",
+    "editable_canva_review": "passed"
+  },
+  "authentication_followup": "User reports approval; local token missing and Computer Use stopped because Edge URL could not be verified. No token created.",
+  "archive_verification": "See submission/ARCHIVE_CHECK.json after package_submission.py finishes."
+}

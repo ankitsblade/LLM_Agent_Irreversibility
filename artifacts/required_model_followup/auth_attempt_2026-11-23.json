@@ -1,0 +1,9 @@
+{
+  "recorded_utc": "2026-11-22T18:56:11.787760+00:00",
+  "user_authorized_assistant_authentication": true,
+  "browser_inventory_error": "The browser access host is unavailable",
+  "native_edge_attempt": "Computer Use stopped because it could not determine the current browser URL on Windows with enough confidence to enforce policy",
+  "authenticated": false,
+  "token_created": false,
+  "credentials_exposed": false
+}

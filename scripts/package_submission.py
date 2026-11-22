@@ -13,7 +13,7 @@ for relative in ("output/pdf/paper_validation.json","output/presentation/present
     validation=json.loads((workspace/relative).read_text(encoding="utf-8"))
     if validation.get("visual_review")!="passed":raise RuntimeError("Final visual review is pending: "+relative)
 audit=json.loads((workspace/"artifacts/synthesis/trajectory_audit.json").read_text(encoding="utf-8"))
-if not all(v.get("manual_review_status")=="passed_assistant_event_review" for v in audit.values()):
+if set(audit)!={"Qwen2.5-0.5B-Instruct","TinyLlama-1.1B-Chat-v1.0"} or not all(v.get("manual_review_status")=="passed_assistant_event_review" and v.get("replayed_trajectories")==120 and v.get("all_replay_checks")=="passed" for v in audit.values()):
     raise RuntimeError("Seeded trajectory event review is pending")
 output = workspace / "submission"
 output.mkdir(exist_ok=True)

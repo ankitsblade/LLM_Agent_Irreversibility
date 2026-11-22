@@ -4,9 +4,20 @@ This project studies whether open-weight language-model agents represent action 
 
 Start with [the Step 1 protocol](docs/step_01/experimental_protocol.md), [analysis plan](docs/step_01/analysis_plan.md), and [coverage matrix](docs/step_01/requirements_matrix.md). The authoritative course DOCX remains at the repository root.
 
+The [execution status](docs/EXECUTION_STATUS.md) maps the implemented evidence to all ten steps and distinguishes the authorized pilots from the compulsory full study.
+
+## Completed pilot deliverables
+
+- [Paper PDF](output/pdf/ADNN_irreversibility_pilot.pdf): seven IEEEtran body pages and one reference page.
+- [Presentation PDF](output/presentation/ADNN_pilot_presentation.pdf): 14 slides with a [15-minute runbook](docs/PRESENTATION_RUNBOOK.md).
+- [Editable Canva deck](https://www.canva.com/d/oqmd9DTCVJ6usjX): imported text/layout and measured plots, reviewed across all 14 pages.
+- [Submission archive](submission/ADNN_irreversibility_pilot_submission.zip): code, data, measured outputs, paper sources and validation evidence. `submission/MANIFEST.json` lists file hashes; `submission/ARCHIVE_CHECK.json` records archive SHA-256 and CRC verification.
+
+The [final release audit](artifacts/final_release.json) records 36 passing tests, complete replay of all 240 trajectories, and artifact review. Driver manifests retain their last execution-stage state; this final audit and the archive check describe delivery completion.
+
 ## Current execution boundary
 
-The user authorized execution of the remaining plan and explicitly approved smaller-model exploratory pilots. See [execution amendments](docs/execution_amendments.md). Full-study acceptance remains unresolved on the laptop's 4 GB GPU and 15.4 GiB RAM; required Llama access is pending. Pilot results do not replace the required-model study, human annotation, or ScienceWorld certification.
+Both authorized smaller-model exploratory pilots are complete. See [execution amendments](docs/execution_amendments.md). Full-study acceptance remains unresolved on the laptop's 4 GB GPU and 15.4 GiB RAM. On 23 November the user reported Llama access approval; local authenticated access to the required Instruct repository still needs verification. Pilot results do not replace the required-model study, human annotation, or ScienceWorld certification.
 
 ## Reproduce the environment
 

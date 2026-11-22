@@ -1,0 +1,37 @@
+{
+  "original_source_unchanged": true,
+  "confirmatory_study_complete": false,
+  "required_model_runs": 0,
+  "verified_dataset_rows": 1206,
+  "scienceworld_verified_rows": 0,
+  "human_annotations_status": "pending",
+  "pilot_models": {
+    "Qwen2.5-0.5B-Instruct": {
+      "extraction_rows": 1206,
+      "trajectories": 120,
+      "probe_aggregate_present": true,
+      "behavior_summary_present": true,
+      "feature_coverage_complete": true,
+      "behavior_coverage_complete": true,
+      "pilot_complete": true
+    },
+    "TinyLlama-1.1B-Chat-v1.0": {
+      "extraction_rows": 1194,
+      "trajectories": 120,
+      "probe_aggregate_present": true,
+      "behavior_summary_present": true,
+      "feature_coverage_complete": true,
+      "behavior_coverage_complete": true,
+      "pilot_complete": true
+    }
+  },
+  "authorized_pilots_complete": true,
+  "blocking_requirements": [
+    "At least 2000 unique verified pairs from both environments",
+    "Certified ScienceWorld state/recovery labels",
+    "Two independent human annotations and agreement review",
+    "Required Qwen-7B and Llama-8B experiments",
+    "Independent causal-template split and 60-family behavior holdout",
+    "Cross-environment transfer and informative minimal-pair/horizon ablations"
+  ]
+}

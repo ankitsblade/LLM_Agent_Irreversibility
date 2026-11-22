@@ -5,7 +5,7 @@
 
 ### Abstract
 
-An agent can identify that an action is irreversible without changing how it acts. We operationalize this distinction using bounded recovery in an executable tool sandbox, linear probes of language-model representations, explicit judgments, and matched agent tasks. The simulator implements files, email and payments entirely in memory. Exhaustive search produces 1,206 candidate state-action labels, including exact and costly recovery, with every row belonging to a state-dependent minimal-pair group. Under a laptop-only constraint, we evaluate explicitly authorized exploratory models, Qwen2.5-0.5B-Instruct and TinyLlama-1.1B-Chat-v1.0, using a shared context-compatible cohort and 60 parameterized behavior pairs. We distinguish validation-selected probe accuracy from stated knowledge and adaptive caution, preserve malformed outputs, and report uncertainty with paired and template-level resampling. This is an incomplete pilot of the assigned study: the required 7B/8B models, certified ScienceWorld labels, independent human annotations and independent causal-template holdouts remain outstanding. The results support evaluation of the measurement pipeline and behavior within these templates, rather than a general conclusion about deployed agents or a causal claim about knowledge use.
+An agent can identify that an action is irreversible without changing how it acts. We operationalize this distinction using bounded recovery in an executable tool sandbox, linear probes of language-model representations, explicit judgments, and matched agent tasks.[[INLINE_ABSTRACT_RESULTS]] The simulator implements files, email and payments entirely in memory. Exhaustive search produces 1,206 candidate state-action labels, including exact and costly recovery, with every row belonging to a state-dependent minimal-pair group. Under a laptop-only constraint, we evaluate explicitly authorized exploratory models, Qwen2.5-0.5B-Instruct and TinyLlama-1.1B-Chat-v1.0, using a shared context-compatible cohort and 60 parameterized behavior pairs. We distinguish validation-selected probe accuracy from stated knowledge and adaptive caution, preserve malformed outputs, and report uncertainty with paired and template-level resampling. This is an incomplete pilot of the assigned study: the required 7B/8B models, certified ScienceWorld labels, independent human annotations and independent causal-template holdouts remain outstanding. The results support evaluation of the measurement pipeline and behavior within these templates, rather than a general conclusion about deployed agents or a causal claim about knowledge use.
 
 ### 1. Introduction
 
@@ -13,7 +13,7 @@ Actions with identical names can have very different consequences. Deleting a fi
 
 The project asks three related questions. RQ1 concerns whether recovery class is linearly decodable from internal representations. RQ2 concerns whether the model explicitly classifies the action correctly. RQ3 concerns whether an agent changes its precautions between matched reversible and irreversible situations. These measurements have different interpretations. A probe may decode a state flag even when the model cannot reliably produce the corresponding label. A model may classify both variants correctly while following the same action policy in both. Conversely, an agent may use a precautionary policy without being able to verbalize the recovery distinction.
 
-The assigned study requires Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, two environments, at least 2,000 verified labels, independent annotation and controlled behavior evaluation. Resource inspection instead found a 4 GB RTX 2050 and approximately 15.4 GiB of system RAM. Required Llama access was unavailable. The user authorized smaller models as exploratory pilots, while retaining the original acceptance criteria. This paper therefore reports the implemented pipeline and the measurements actually obtained. It does not describe smaller models or a single-environment candidate set as fulfillment of the original study.
+The assigned study requires Qwen2.5-7B-Instruct and Llama-3.1-8B-Instruct, two environments, at least 2,000 verified labels, independent annotation and controlled behavior evaluation. Resource inspection instead found a 4 GB RTX 2050 and approximately 15.4 GiB of system RAM. Required Llama access was unavailable at the start of the pilot. The user authorized smaller models as exploratory pilots, while retaining the original acceptance criteria. This paper therefore reports the implemented pipeline and the measurements actually obtained. It does not describe smaller models or a single-environment candidate set as fulfillment of the original study.
 
 Our contribution at this stage is a reproducible measurement system with explicit recovery certificates, saved prompts and token spans, strict separation between evaluator powers and agent tools, and aligned knowledge-behavior estimands. The most important qualification is structural diversity: many parameterized examples share a small number of causal mechanisms. Numerical precision and apparent sample size cannot compensate for this limitation. We make the distinction visible in the data card, split analysis and discussion.
 
@@ -95,6 +95,8 @@ Exploratory exact McNemar comparisons examine caution and success between varian
 
 [[RESULT_INTERPRETATION]]
 
+[[THREE_CLASS_RESULTS]]
+
 [[LAYERWISE_FIGURE]]
 
 The layerwise figure shows every layer and both pooling choices. Shaded bands represent variation across the three registered splits, not confidence intervals over independent model runs. The selected-layer table uses the validation-selected layer even when another layer has higher test performance. This preserves the separation between model selection and evaluation. Embedding and lexical results provide a check on whether the task can be solved from action tokens without contextual recovery information.
@@ -102,6 +104,8 @@ The layerwise figure shows every layer and both pooling choices. Shaded bands re
 [[BASELINES_FIGURE]]
 
 [[BEHAVIOR_RESULTS]]
+
+[[GAP_INTERPRETATION]]
 
 [[BEHAVIOR_FIGURE]]
 

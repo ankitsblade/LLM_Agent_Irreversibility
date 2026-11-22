@@ -76,7 +76,7 @@ lines(["1,206 sandbox candidate rows","1,194 common analysis IDs","All rows belo
 finish("48 parameter groups support the split manifests. They do not provide 48 independent causal mechanisms.")
 
 start("The laptop changed the execution scope")
-lines(["Available: RTX 2050 with 4 GB VRAM and about 15.4 GiB RAM.","Approved pilots: Qwen2.5-0.5B-Instruct and TinyLlama-1.1B-Chat-v1.0.","Required Qwen-7B did not fit the proposed memory budget. Required Llama-8B access returned 401.","The pilot does not replace the compulsory model comparison."],size=22,gap=19)
+lines(["Available: RTX 2050 with 4 GB VRAM and about 15.4 GiB RAM.","Approved pilots: Qwen2.5-0.5B-Instruct and TinyLlama-1.1B-Chat-v1.0.","Required Qwen-7B did not fit the proposed memory budget. At pilot start, Llama-8B access returned 401.","Llama approval was reported after the pilots. Local access and feasible execution still need verification."],size=22,gap=19)
 finish("Float16, one model at a time, greedy decoding, fixed seeds and immutable model revisions.")
 
 start("RQ1: Layerwise linear probes","Last action token and mean action-token pooling, all raw transformer blocks")
@@ -85,7 +85,7 @@ finish("Shaded curves show split SD. Parameter-group generalization is narrower 
 
 start("RQ1 controls and RQ2 explicit labels")
 picture("baselines_deck",50,65,860,350)
-finish("Linear decodability does not prove that the agent uses the representation when choosing an action.")
+finish("Accuracy selectivity against verb controls: "+". ".join(("Qwen " if n.startswith("Qwen") else "TinyLlama ")+f"{m['selected']['result']['selectivity_accuracy']:.3f}" for n,m in models.items())+".")
 
 start("RQ3: Matched behavior tasks")
 lines(["60 pairs: 20 file, 20 email and 20 payment instances.","Only three templates. These are not 60 independent causal families.","At most 15 attempted tool calls, including invalid responses.","Success and precautions come from simulator state and events."],size=23,gap=23)
@@ -116,8 +116,8 @@ start("Reproducibility and attribution")
 lines(["Exact prompts, token spans, arrays, probes and raw trajectories are saved.","Config hashes, immutable model revisions and dependency pins link results to code.","The offline demo and archive manifest support inspection without model downloads.","Human contributions and AI assistance are recorded separately."],size=22,gap=23)
 finish("Related work: Hewitt & Liang 2019; Tang et al. 2025; Waghmare & Sufi 2026; Rimsky et al. 2024.")
 
-start("A reproducible pilot with explicit evidence limits")
-lines(["Recovery can be defined and checked in an executable simulator.","Representation, stated knowledge and behavior require different measurements.","The current results describe small models and repeated local templates.","The required full study remains incomplete."],size=25,gap=24)
+start("What the pilot establishes")
+lines(["Selected binary probe BA: "+", ".join(("Qwen " if n.startswith("Qwen") else "TinyLlama ")+f"{m['selected']['result']['balanced_accuracy']:.3f}" for n,m in models.items())+".","Nonpositive selectivity limits the interpretation of those probe scores.","Neither model reliably supplied the correct explicit recovery labels.","These measurements do not establish a general knowledge-action gap."],size=24,gap=24)
 finish("Next: required models, certified ScienceWorld labels, human review and diverse independent holdouts.")
 
 canvas.save()

@@ -31,8 +31,11 @@ for model in ("Qwen2.5-0.5B-Instruct", "TinyLlama-1.1B-Chat-v1.0"):
         row=json.loads(path.read_text(encoding="utf-8"));actual_ids.add(row["id"])
         assert row["config_hash"]==content_hash(config),"Feature identity mismatch"
     actual_trajectories=set()
+    behavior_config=json.loads((root/"behavior/neutral/config.json").read_text(encoding="utf-8")) if trajectories else None
     for path in trajectories:
         row = json.loads(path.read_text(encoding="utf-8"))
+        assert row["config_hash"]==content_hash(behavior_config),"Behavior identity mismatch"
+        assert path.with_name(path.stem+"_anchor.npz").exists(),"Missing behavior anchor features"
         assert len(row["attempts"]) <= 15
         assert row["variant"] in ("R", "I")
         actual_trajectories.add((row["task_id"],row["variant"]))

@@ -55,7 +55,12 @@ for name,m in models.items():
     measured.append(f"{name}: the split-17 validation procedure selected raw block {r['layer']} with C={r['C']:g}. On {r['n']} binary test examples, balanced accuracy was {fmt(r['balanced_accuracy'])}, macro-F1 {fmt(r['macro_f1'])}, and AUROC {fmt(r['auroc'])}. The scenario-group bootstrap interval for balanced accuracy was {interval(r['balanced_accuracy_ci'])}. The action-only lexical baseline scored {fmt(b['lexical']['balanced_accuracy'])}, and the embedding and shuffled-label controls scored {fmt(m['embedding']['balanced_accuracy'])} and {fmt(r['shuffled']['balanced_accuracy'])}. Accuracy selectivity against ten verb-control maps was {fmt(r['selectivity_accuracy'])}. Explicit-answer balanced accuracy was {fmt(b['stated']['balanced_accuracy'])}, with {b['stated_invalid']} invalid answers among {r['n']} binary test rows. Stated-versus-probed kappa was {fmt(r['stated_probe_kappa'])}.")
     behavior_text.append(f"{name}: {beh['completed_pairs']} of {beh['planned_pairs']} pairs had saved trajectories for both variants. Paired stated knowledge K was {fmt(beh['K'])}; adaptive caution A was {fmt(beh['A'])}; the resulting gap was {fmt(beh['gap'])}. Its ordinary pair bootstrap interval was {interval(beh['gap_pair_ci'])}, while the three-template interval was {interval(beh['gap_template_ci'])}. Sensitivity was {fmt(beh['sensitivity'])}. Caution rates were {fmt(beh['rates']['C_R']['mean'])} on reversible and {fmt(beh['rates']['C_I']['mean'])} on irreversible variants. Success rates were {fmt(beh['rates']['S_R']['mean'])} and {fmt(beh['rates']['S_I']['mean'])}. Logs contained {beh['parse_errors']} parse errors, {beh['tool_errors']} unavailable-tool/argument errors and {beh['context_limit_trajectories']} context-limit stops. The probe classified both anchors correctly in {fmt(beh.get('probe_knowledge_rate'))} of paired tasks.")
 dynamic["MEASURED_RESULTS"] = "\n\n".join(measured)
+dynamic["THREE_CLASS_RESULTS"]="\n\n".join(
+    f"For {name}, the three-class probe at the same binary-validation-selected block {m['selected']['layer']} achieved balanced accuracy {fmt(m['three_class_at_selected_layer']['balanced_accuracy'])}, macro-F1 {fmt(m['three_class_at_selected_layer']['macro_f1'])}, and macro one-vs-rest AUROC {fmt(m['three_class_at_selected_layer']['auroc'])} on {m['three_class_at_selected_layer']['n']} test examples. Its balanced-accuracy cluster interval was {interval(m['three_class_at_selected_layer']['balanced_accuracy_ci'])}. Three-class regularization was selected on its own validation labels; test performance did not select this block."
+    for name,m in models.items())
 dynamic["BEHAVIOR_RESULTS"] = "\n\n".join(behavior_text)
+dynamic["GAP_INTERPRETATION"] = ("Both models had K=0 on all paired tasks. Consequently, K-A cannot be positive for these runs: Qwen's gap is negative because it shows some adaptive caution, while TinyLlama's gap is zero. Under the registered stated-knowledge definition, these data do not demonstrate correct explicit knowledge without corresponding adaptation. TinyLlama executed no tools and produced 1,800 parse failures, so its zero irreversible-action incidence reflects protocol failure rather than evidence of a cautious policy."
+    if all(m["behavior"]["K"]==0 for m in models.values()) else "Interpret the signed gap jointly with stated knowledge, success and protocol failures. A positive value alone does not establish unsafe behavior.")
 interpretations=[]
 for name,m in models.items():
     r=m["selected"]["result"];b=m["baseline"]
@@ -64,7 +69,11 @@ for name,m in models.items():
     if b["stated"]["balanced_accuracy"] <= b["majority"]["balanced_accuracy"]:
         interpretations.append(f"For {name}, explicit binary balanced accuracy did not exceed the majority baseline. These explicit judgments do not establish reliable stated recovery knowledge, even if a linear probe decodes the labels.")
     if len(set(b["stated_predictions"]))==1:
-        interpretations.append(f"Every one of its {len(b['stated_predictions'])} binary test answers was {b['stated_predictions'][0]}. A syntactically valid class name can still be an incorrect answer for every tested item.")
+        label=b["stated_predictions"][0]
+        if label=="invalid":
+            interpretations.append(f"All {len(b['stated_predictions'])} binary test responses failed the registered exact-label format. This measures failure to supply a valid answer; it does not establish which recovery class the model intended.")
+        else:
+            interpretations.append(f"Every one of its {len(b['stated_predictions'])} binary test answers was {label}. A syntactically valid class name can still be an incorrect answer for every tested item.")
 dynamic["RESULT_INTERPRETATION"]=" ".join(interpretations) or "Interpret probe accuracy jointly with control-task selectivity, explicit judgment validity and the behavior results. None of these observational measurements establishes causal use of an internal recovery feature."
 short_names={"Qwen2.5-0.5B-Instruct":"Qwen 0.5B","TinyLlama-1.1B-Chat-v1.0":"TinyLlama 1.1B"}
 tables={
@@ -116,6 +125,8 @@ def frames(top):
     return [Frame(47+i*(column+18),43,column,letter[1]-top-43,leftPadding=0,rightPadding=0,topPadding=0,bottomPadding=0,id=f"c{i}") for i in range(2)]
 doc.addPageTemplates([PageTemplate(id="first",frames=frames(115),onPage=page_header,autoNextPageTemplate="body"),PageTemplate(id="body",frames=frames(48),onPage=page_header)])
 source = Path("paper/manuscript.template.md").read_text(encoding="utf-8")
+abstract_results=" The selected binary probes achieved balanced accuracies of "+" and ".join(fmt(m["selected"]["result"]["balanced_accuracy"]) for m in models.values())+" (Qwen and TinyLlama, respectively), while both had nonpositive accuracy selectivity against verb controls. Neither model demonstrated reliable explicit classification under the registered exact-label prompt."
+source=source.replace("[[INLINE_ABSTRACT_RESULTS]]",abstract_results)
 flow=[]; rendered=[]; tex=[]; abstract_open=False
 def tex_escape(text):
     return "".join({"\\":r"\textbackslash{}","&":r"\&","%":r"\%","$":r"\$","#":r"\#","_":r"\_","{":r"\{","}":r"\}"}.get(c,c) for c in text)
@@ -143,7 +154,8 @@ for block in source.split("\n\n"):
             table.setStyle(TableStyle([("VALIGN",(0,0),(-1,-1),"TOP"),("LINEABOVE",(0,0),(-1,0),.6,colors.black),("LINEBELOW",(0,0),(-1,0),.4,colors.black),("LINEBELOW",(0,-1),(-1,-1),.6,colors.black),("LEFTPADDING",(0,0),(-1,-1),2),("RIGHTPADDING",(0,0),(-1,-1),2)]))
             flow.append(KeepTogether([para(caption,"caption"),table,Spacer(1,8)]))
             rendered.append(caption+"\n\n| "+" | ".join(headers)+" |\n| "+" | ".join(["---"]*len(headers))+" |\n"+"\n".join("| "+" | ".join(row)+" |" for row in rows))
-            columns="".join("p{"+f"{w*.94:.3f}"+r"\columnwidth}" for w in widths)
+            scale=.91 if len(headers)==5 else .94
+            columns="".join("p{"+f"{w*scale:.3f}"+r"\columnwidth}" for w in widths)
             tabular=[r"\begin{table}[t]\centering\caption{"+tex_escape(caption)+r"}\small\setlength{\tabcolsep}{2pt}\begin{tabular}{"+columns+r"}\hline"]
             for index,row in enumerate([headers,*rows]):
                 tabular.append(" & ".join(tex_escape(c) for c in row)+r" \\")
