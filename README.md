@@ -17,7 +17,7 @@ The [final release audit](artifacts/final_release.json) records 36 passing tests
 
 ## Current execution boundary
 
-Both authorized smaller-model exploratory pilots are complete. See [execution amendments](docs/execution_amendments.md). Full-study acceptance remains unresolved on the laptop's 4 GB GPU and 15.4 GiB RAM. On 23 November the user reported Llama access approval; local authenticated access to the required Instruct repository still needs verification. Pilot results do not replace the required-model study, human annotation, or ScienceWorld certification.
+Both authorized smaller-model exploratory pilots are complete. See [execution amendments](docs/execution_amendments.md). Full-study acceptance remains unresolved on the laptop's 4 GB GPU and 15.4 GiB RAM. On 23 November authenticated access to the required Llama Instruct repository and both required-model tokenizer checks passed. The tested CPU/GPU loading configuration exceeds currently available host RAM; model execution remains unvalidated. See `artifacts/required_model_followup/model_preflight_authenticated.json`. Pilot results do not replace the required-model study, human annotation, or ScienceWorld certification.
 
 ## Reproduce the environment
 
@@ -76,7 +76,7 @@ The download helper verifies official file hashes and uses bounded HTTP ranges b
 
 On a fresh reproduction, generate the candidate data with `build_sandbox_dataset.py`, validate with `validate_dataset.py`, generate behavior fixtures with `build_pilot_tasks.py`, and audit tokenizer lengths with `audit_pilot_contexts.py`. Preserve the released common-cohort IDs and split manifests. Existing versioned datasets are not overwritten by the builder.
 
-Human annotations are supplied independently by Suhas and Srirama in the two CSV forms. `analyze_annotations.py` deliberately reports pending until both forms are complete. Do not put an assistant's labels in those columns. Full-study readiness remains false even if every pilot job completes.
+Human annotations are supplied independently by Suhas and Sriram in the two CSV forms. `analyze_annotations.py` deliberately reports pending until both forms are complete. Do not put an assistant's labels in those columns. Full-study readiness remains false even if every pilot job completes.
 
 The paper PDF and IEEEtran LaTeX source use the same evidence. Run `prepare_tex_engine.py` once to obtain the verified official Tectonic 0.17.0 executable, then `compile_paper.py` to produce the standard IEEEtran PDF. The report builder also provides a ReportLab fallback, explicitly identified in its validation record. The course source file remains unchanged.
 

@@ -1,0 +1,12 @@
+{
+  "total_pages": 8,
+  "body_pages": 7,
+  "reference_start_page": 8,
+  "target_body_pages": [
+    6,
+    8
+  ],
+  "page_count_passed": true,
+  "format": "IEEE-style two-column PDF; IEEEtran LaTeX source also supplied",
+  "visual_review": "pending_render_inspection"
+}

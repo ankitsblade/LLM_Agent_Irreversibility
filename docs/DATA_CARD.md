@@ -20,7 +20,7 @@ Every action is simulated in memory. No message, payment, or filesystem change o
 
 Seed 17: 692 train, 263 validation, 251 test. Seed 29: 677/258/271. Seed 43: 706/255/245. Each split preserves all members of each partition group. These are repeated partitions of the same data, not independent replications.
 
-Two blinded forms contain the same seed-59 sample of 100 IDs. Suhas is assigned form A and Srirama form B. Labels and reasons are blank until those people supply them independently. Allowed responses are reversible, partially_reversible, irreversible, or uncertain. Run `scripts/analyze_annotations.py` after completion, preserve original forms, and review disagreements before any confirmatory freeze. Automation never fills the human-label columns.
+Two blinded forms contain the same seed-59 sample of 100 IDs. Suhas is assigned form A and Sriram form B. Labels and reasons are blank until those people supply them independently. Allowed responses are reversible, partially_reversible, irreversible, or uncertain. Run `scripts/analyze_annotations.py` after completion, preserve original forms, and review disagreements before any confirmatory freeze. Automation never fills the human-label columns.
 
 ## Pilot behavior fixtures
 

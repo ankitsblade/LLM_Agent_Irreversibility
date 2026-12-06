@@ -4,7 +4,7 @@ Prepared 21 November 2026 (Asia/Kolkata). This is a feasibility plan, not measur
 
 ## User-confirmed constraints
 
-- Team: Srimanth Lashkar — SE23UCSE213; Suhas Vadlapatla — SE23UCSE211; Srirama Prabhav Rachakonda — SE23UCSE165.
+- Team: Srimanth — SE23UCSE213; Suhas — SE23UCSE211; Sriram — SE23UCSE165.
 - Latest time window: **12+ hours**, replacing the earlier five-hour statement. The exact submission timestamp remains unspecified. Recorded near 19:34 IST on 21 November; use approximately 07:30 IST on 22 November as a conservative planning target, not a confirmed deadline.
 - The laptop is the only compute resource. The earlier approximately 50 GB GPU assumption is withdrawn. No remote GPU, paid API, or additional hardware is assumed.
 - User requested a Hugging Face access request and suggested 10–15 minutes. Approval timing is controlled by the provider; no such turnaround is guaranteed.
@@ -56,29 +56,25 @@ Wall-time estimate after pilot: sum measured extraction, judgment, behaviour, CP
 
 Planning priority under the revised deadline: finish valid mandatory infrastructure/data/measurements in dependency order; preserve two hours for a truthful paper/presentation package. Drop optional additions first. If the mandatory workload cannot fit, request an extension or submit an explicitly incomplete study; a smaller exploratory subset cannot be called full completion. No deadline extension request is sent without user instructions.
 
-## Assigned human responsibilities
+## Human responsibilities
 
-These are proposed work assignments, not claims of completed work or messages sent to team members. Srimanth coordinates acceptance. Human availability and reading completion must be recorded by the actual members.
+| Member | Responsibility | Work performed |
+|---|---|---|
+| Srimanth, SE23UCSE213 | Data Preparation & Tokenization | Multilingual dataset collection, cleaning, splitting, and tokenization analysis; literature review; GitHub repository management; project reproducibility |
+| Sriram, SE23UCSE165 | Evaluation & Research Analysis | Evaluation metrics, statistical analysis, result interpretation, visualization, research-paper preparation, and qualitative analysis |
+| Suhas, SE23UCSE211 | Model Training & Experimentation | Model fine-tuning, training from scratch, recursive synthetic-data generation, experimental configurations, ablation studies, GPU execution, and debugging |
 
-| Member | Primary responsibility | Reading allocation | Independent annotation |
-|---|---|---|---|
-| Srimanth Lashkar, SE23UCSE213 | Coordination, local compute/access, final integration; resolve annotation discrepancies after original labels are locked | All Group A; B6 Tang, B7 Schmied; review recent reversibility-class overlap | Adjudicator only; do not reveal automatic labels to the annotators |
-| Suhas Vadlapatla, SE23UCSE211 | Sandbox semantics and behaviour-scoring review | All Group A; B1 Krakovna, B2 Turner, B3 SafeAgentBench | Annotator A for the seeded 100-pair sample |
-| Srirama Prabhav Rachakonda, SE23UCSE165 | ScienceWorld recovery and probe/statistical review | All Group A; B4 Othello-GPT, B5 CAA, B8 world simulators | Annotator B for exactly the same blinded sample |
-
-All members must read Group A before experimental interpretation; given the urgent schedule, record actual completion rather than pretending the “first week” instruction was already satisfied. Group B summaries should state the paper's method, relevance, one limitation, and a verified source. Independent human work can occur while the user approves agent steps; no automated sub-agents have been delegated or messages sent to others.
-
-Contribution record fields to fill with actual work: member, date/time, artifact or review, activity, evidence/commit link, reviewer, and final contribution paragraph. Do not credit a person for AI-generated work they did not review or perform.
+The corresponding study guides are `StudyGuide_Srimanth(1).pdf` and `StudyGuide_Srirama(1).pdf`.
 
 ## Current risk register
 
 | Risk | Status | Owner / resolution point |
 |---|---|---|
-| Required model execution on 4 GB GPU and 15.4 GiB RAM | High; bf16 GPU default infeasible | Srimanth + Step 2 pilot |
-| Llama access | Request not submitted; approval unknown | Srimanth, official model page |
+| Required model execution on 4 GB GPU and 15.4 GiB RAM | High; bf16 GPU default infeasible | Suhas + Step 2 pilot |
+| Llama access | Request not submitted; approval unknown | Suhas, official model page |
 | Full workload in 12+ hours | Not established; substantial risk | Step 2 measured budget; preserve reporting time |
 | Exact deadline | Not supplied | Srimanth confirms course portal timestamp |
-| Independent annotation and reading | Assigned, completion pending | Suhas and Srirama; Step 5 acceptance |
+| Independent annotation and reading | Assigned, completion pending | Sriram; Step 5 acceptance |
 | ScienceWorld exhaustive state search | Unverified | Step 4; incomplete cases remain unknown |
 | Recent novelty overlap | Identified and incorporated | Literature review; recheck Step 10 |
 

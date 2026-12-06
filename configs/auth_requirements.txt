@@ -1,0 +1,5 @@
+# Post-pilot CLI repair, 23 November 2026.
+# Apply after the original experiment lock: pip install -r configs/auth_requirements.txt
+# Original requirements.txt remains the historical pilot environment record.
+click==8.5.1
+typer==0.20.0

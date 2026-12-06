@@ -116,8 +116,8 @@ def page_header(canvas, doc):
         canvas.setFont("Times-Roman",11)
         canvas.drawCentredString(letter[0]/2,letter[1]-64,"A reproducible, resource-constrained pilot")
         canvas.setFont("Times-Roman",9)
-        canvas.drawCentredString(letter[0]/2,letter[1]-83,"Srimanth Lashkar (SE23UCSE213)  |  Suhas Vadlapatla (SE23UCSE211)")
-        canvas.drawCentredString(letter[0]/2,letter[1]-96,"Srirama Prabhav Rachakonda (SE23UCSE165)")
+        canvas.drawCentredString(letter[0]/2,letter[1]-83,"Srimanth (SE23UCSE213)  |  Suhas (SE23UCSE211)")
+        canvas.drawCentredString(letter[0]/2,letter[1]-96,"Sriram (SE23UCSE165)")
     canvas.restoreState()
 
 doc = PaperDoc(str(out / "ADNN_irreversibility_pilot.pdf"), pagesize=letter, leftMargin=47, rightMargin=47, topMargin=48, bottomMargin=43)
@@ -193,7 +193,7 @@ preamble=r'''\documentclass[conference]{IEEEtran}
 \usepackage{graphicx}
 \usepackage{url}
 \title{Do AI Agents Know Which Actions Cannot Be Undone?\\A Reproducible, Resource-Constrained Pilot}
-\author{\IEEEauthorblockN{Srimanth Lashkar, Suhas Vadlapatla, Srirama Prabhav Rachakonda}
+\author{\IEEEauthorblockN{Srimanth, Suhas, Sriram}
 \IEEEauthorblockA{SE23UCSE213, SE23UCSE211, SE23UCSE165}}
 \begin{document}\maketitle
 '''

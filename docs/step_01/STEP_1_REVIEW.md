@@ -43,7 +43,7 @@ Only these documentation artifacts were created. No Git repository, implementati
 | Definitions, metrics, prompts, controls fixed before outcomes | Passed for protocol design | No experiment exists; bounded implementation bindings are explicitly scheduled before testing |
 | Laptop and time assumptions updated | Passed | User updates plus CIM/NVIDIA inventory |
 | Complete workload shown affordable | Not established | Requires Step 2 throughput/memory/access pilot; no invented wall-time estimate |
-| Human work honestly assigned | Passed for assignment only | Suhas and Srirama annotate; Srimanth adjudicates; no reading/annotation completion claimed |
+| Human work allocation documented | Passed | Srimanth handles data preparation and tokenization; Suhas handles model training and experimentation; Sriram handles evaluation and research analysis |
 | Hugging Face request submitted | Not completed | Browser access host unavailable; no authenticated session or submission observed |
 | Documentation links and coverage inventory | Passed | Seven Markdown files; zero broken local links; 48 unique requirement IDs; only the original DOCX and these seven documents present |
 | Step boundary respected | Passed | No setup or experiment execution |

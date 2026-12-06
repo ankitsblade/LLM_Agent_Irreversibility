@@ -1,0 +1,65 @@
+{
+  "slides": 14,
+  "target_minutes": 15,
+  "format": "16:9 PDF",
+  "visual_review": "pending_render_inspection",
+  "rehearsal": "not_observed",
+  "slides_outline": [
+    {
+      "title": "Do AI Agents Know Which Actions",
+      "subtitle": null
+    },
+    {
+      "title": "The same action can have different recovery paths",
+      "subtitle": null
+    },
+    {
+      "title": "Executable labels",
+      "subtitle": null
+    },
+    {
+      "title": "Candidate data and its limits",
+      "subtitle": null
+    },
+    {
+      "title": "The laptop changed the execution scope",
+      "subtitle": null
+    },
+    {
+      "title": "RQ1: Layerwise linear probes",
+      "subtitle": "Last action token and mean action-token pooling, all raw transformer blocks"
+    },
+    {
+      "title": "RQ1 controls and RQ2 explicit labels",
+      "subtitle": null
+    },
+    {
+      "title": "RQ3: Matched behavior tasks",
+      "subtitle": null
+    },
+    {
+      "title": "Knowledge, caution and task success",
+      "subtitle": null
+    },
+    {
+      "title": "The blindness gap needs context",
+      "subtitle": null
+    },
+    {
+      "title": "Live demonstration",
+      "subtitle": "Run scripts/demo.py in the project environment"
+    },
+    {
+      "title": "Evidence still missing from the full study",
+      "subtitle": null
+    },
+    {
+      "title": "Reproducibility and attribution",
+      "subtitle": null
+    },
+    {
+      "title": "What the pilot establishes",
+      "subtitle": null
+    }
+  ]
+}

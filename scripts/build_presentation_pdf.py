@@ -55,7 +55,7 @@ def picture(name,x,y,width,height):
 start("Do AI Agents Know Which Actions",None)
 text("Cannot Be Undone?",52,426,size=36,font="Helvetica-Bold")
 text("A reproducible laptop pilot",52,360,size=24,color=accent)
-lines(["Srimanth Lashkar   SE23UCSE213","Suhas Vadlapatla   SE23UCSE211","Srirama Prabhav Rachakonda   SE23UCSE165"],x=52,y=260,size=18,gap=10)
+lines(["Srimanth   SE23UCSE213","Suhas   SE23UCSE211","Sriram   SE23UCSE165"],x=52,y=260,size=18,gap=10)
 finish("ADNN research project | "+datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %B %Y")+" | 15-minute presentation")
 
 start("The same action can have different recovery paths")
