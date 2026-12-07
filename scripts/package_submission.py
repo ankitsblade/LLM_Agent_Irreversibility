@@ -24,6 +24,7 @@ for name in roots:
     paths.extend(path for path in (workspace / name).rglob("*") if path.is_file())
 def include(path):
     rel = path.relative_to(workspace)
+    if path.name == ".DS_Store": return False
     if any(part in {"__pycache__", ".pytest_cache", ".cache", "private"} or part.endswith(".egg-info") for part in rel.parts): return False
     if path.suffix in {".pyc", ".tmp", ".token"}: return False
     if path.name.startswith(".env"): return False
